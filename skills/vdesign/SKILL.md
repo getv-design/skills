@@ -167,13 +167,13 @@ slide (a `table`, or nested frames bound to the first), and a part on many slide
 to their layout. **Its slides are pages on layouts** (`frame s3
 layout=columns`): the title, the content boxes and the master go on the layout once, and
 each slide words its title with `override title` and fills each box with a `slot` block
-(`reference/nodes.md`, `examples/layouts.vd`). Any deck of three slides or more: a master (footer, page number as
+(`reference/nodes.md`, `examples/layouts.md`). Any deck of three slides or more: a master (footer, page number as
 `field=number`, never typed digits), a layout per kind of slide, every slide on one. Name
 slots `title`, `subtitle`, `body`, `left`, `right`, `picture`: PowerPoint gets real
 placeholders and layouts it can switch between.
 
 **11. Numbers are a `chart`, and a grid of words a `table`**, never rects you measured:
-write the data and the cells (`reference/nodes.md`, `examples/layouts.vd`).
+write the data and the cells (`reference/nodes.md`, `examples/layouts.md`).
 
 ## Editing an existing document
 
@@ -334,6 +334,6 @@ this file, never through `vd_skill`; in the flattened system prompt they follow 
   cutting to the beat.
 - `reference/brand.md` — brands: a `kind brand` document's roles, logos, rules and guides, how
   a patch changes one, how one is made, and how a design uses one.
-- `examples/`: complete documents. `diagram.vd`, `slide.vd`, `hero.vd` (a web page),
-  `deck.vd` (three slides on layouts, with motion), `layouts.vd` (a deck on layouts, with a list, a chart
-  and a table), and `promo.vd`, a 9-second video storyboard.
+- `examples/`: complete documents. `diagram.md`, `slide.md`, `hero.md` (a web page),
+  `deck.md` (three slides on layouts, with motion), `layouts.md` (a deck on layouts, with a list, a chart
+  and a table), and `promo.md`, a 9-second video storyboard.

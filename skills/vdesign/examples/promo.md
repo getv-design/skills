@@ -1,3 +1,8 @@
+# promo.vd
+
+A complete vDesign document. Save the block below as `promo.vd` to open it in vDesign.
+
+```vd
 version 9
 kind design
 title "Pulse launch promo"
@@ -41,3 +46,4 @@ motion promo w=1080 h=1350
   end.logo enter=pop
   end.cta enter=rise by=word stagger=60
   end.cta emphasis=pulse delay=400
+```

@@ -1,3 +1,8 @@
+# hero.vd
+
+A complete vDesign document. Save the block below as `hero.vd` to open it in vDesign.
+
+```vd
 version 4
 kind design
 title "Launch hero"
@@ -22,3 +27,4 @@ frame page w=1280 h=720 background=paper
   rect cta x=@hero.title.left y=(@hero.sub.bottom + $gap) w=180 h=48 fill=paper radius=10
   text cta.label x=@cta.x y=@cta.y w=@cta.w h=@cta.h font=display size=$body weight=600 align=center valign=middle fill=accent
     "Read the spec"
+```

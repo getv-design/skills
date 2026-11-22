@@ -1,3 +1,8 @@
+# deck.vd
+
+A complete vDesign document. Save the block below as `deck.vd` to open it in vDesign.
+
+```vd
 version 12
 kind slides
 title "Launch plan"
@@ -69,3 +74,4 @@ motion plan enter=push
 motion pricing enter=slide
   pricing.price enter=pop
   pricing.back go=back
+```

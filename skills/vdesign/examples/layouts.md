@@ -1,3 +1,8 @@
+# layouts.vd
+
+A complete vDesign document. Save the block below as `layouts.vd` to open it in vDesign.
+
+```vd
 version 12
 kind slides
 title "Quarterly review"
@@ -94,3 +99,4 @@ frame s5 x=5520 y=0 layout=cover
 notes s2
   "Lead with the 24%: it is the number people will repeat."
   "Churn is flat, not falling. Say so before anyone asks."
+```
