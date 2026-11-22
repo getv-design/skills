@@ -210,6 +210,10 @@ statements.
 See `reference/edits.md` for placement, and for what happens when you delete something
 another node references.
 
+**Over MCP, read only what you will change.** `vd_find` finds ids by id, type or words,
+`vd_text` gives the words page by page, and `vd_read` with `ids` prints just those
+subtrees; read a whole document only when the change needs all of it.
+
 Two flags come from the person more often than from you: `hidden` (not drawn, export
 included) and `locked` (their pointer passes over it). Keep them as you find them. Hide with
 `set step.2 hidden` only when asked to hide — when asked to remove something, `delete` it,
