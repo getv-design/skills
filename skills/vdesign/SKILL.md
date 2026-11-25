@@ -170,7 +170,10 @@ each slide words its title with `override title` and fills each box with a `slot
 (`reference/nodes.md`, `examples/layouts.md`). Any deck of three slides or more: a master (footer, page number as
 `field=number`, never typed digits), a layout per kind of slide, every slide on one. Name
 slots `title`, `subtitle`, `body`, `left`, `right`, `picture`: PowerPoint gets real
-placeholders and layouts it can switch between.
+placeholders and layouts it can switch between. **A deck that has layouts is edited on
+them**: one from PowerPoint keeps its template, each layout under PowerPoint's name in
+`name=`, so one asked for by name is looked up, never guessed, and used rather than
+redrawn as a look-alike slide (`reference/edits.md`).
 
 **11. Numbers are a `chart`, and a grid of words a `table`**, never rects you measured:
 write the data and the cells (`reference/nodes.md`, `examples/layouts.md`).

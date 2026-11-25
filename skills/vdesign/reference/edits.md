@@ -341,6 +341,11 @@ set s3 layout=content
   then into empty slots. What finds no slot stays on the page at the x and y it had in its
   slot and comes back as `unplaced-content`: move it into a slot or place it.
 - **A new slide sits beside the last**, its `x` the last slide's plus its width and 100.
+- **A layout asked for by name is found, never guessed.** A deck from PowerPoint keeps every
+  layout as a component, PowerPoint's name in `name=` and the id cut from it: "About us-7"
+  is `about_us_7`. `vd_find` with type `layout` lists them, `text` narrowing by name: each
+  line is the id for `layout=`, then the keys a slide words with `override` and fills with
+  `slot`.
 - **To change every slide**, `set` the layout's own node (`set content.title size=52`) or
   the master's; set on a slide, it changes that slide only.
 - **A slide's parts are not inserted into, moved or deleted**, except into a slot. Hide one

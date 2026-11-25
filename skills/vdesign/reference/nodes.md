@@ -262,8 +262,9 @@ formatting actually changes — and mind the spaces, which belong to whichever r
 follow.
 
 A run may carry `font`, `size`, `weight`, `italic`, `underline`, `strike`, `fill`,
-`letterSpacing`, `link`, `field`. All literals: a run is not addressable, so nothing there can
-be an expression.
+`highlight`, `letterSpacing`, `link`, `field`. All literals: a run is not addressable, so nothing there can
+be an expression. `highlight=#FFFF00` paints one colour (a hex or a token, never a gradient)
+behind the run's words, line by line, as a marker pen does; it moves nothing.
 
 `field=number` draws the page's number in place of the run's words, `field=count` how many
 pages there are; `field=date` keeps the words written, and a PowerPoint export makes it a date
