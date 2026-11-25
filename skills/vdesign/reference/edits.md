@@ -132,6 +132,18 @@ delete rule mix
 delete review role.muted
 ```
 
+`delete asset` removes a picture, video, track or font file from the document, and its bytes
+from the file when it is saved. It is refused while anything still uses the asset, and the
+refusal names what does: an image or a video, a fill or a token that layers it, a page's music,
+a font face, a logo. Delete those first, earlier in the same patch. `delete unused assets`
+removes every asset nothing uses.
+
+```vd-patch
+delete s3.photo
+delete asset team-photo
+delete unused assets
+```
+
 ## `title`
 
 Renames the document. It is the same line a whole document opens with.
