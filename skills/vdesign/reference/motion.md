@@ -2,8 +2,8 @@
 
 Motion is how a page moves in time, never what the page is. Write every page as it looks when
 finished; motion says how it gets there. Three things read it: Play presents it, the canvas
-timeline scrubs it, and a page exports as a video (MP4 or GIF). The canvas at rest and every
-still export show the page as written.
+timeline scrubs it, and the person exports a page as a video from vDesign (MP4 or GIF). The
+canvas at rest and every still export show the page as written.
 
 Add motion when the person is making something to present, to click through, or to post as a
 video. For a deck keep it light: a transition per page and a reveal or two. For a video see

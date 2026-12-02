@@ -24,6 +24,10 @@ There are **no units** either: a value is a number, a percentage, or an expressi
 `h=480`, not `h=480px`; `w=(100%)`, not `w=100vw`. Units appear only inside a quoted
 gradient, which is CSS spelling.
 
+A number is a CSS pixel, `size=` included, never a point. A layout from PowerPoint is already
+in pixels (its 24 pt text is `size=32`), so match its numbers rather than its point sizes, and
+turn a size a brand gives in points into pixels (× 4/3) before writing it.
+
 ## Edges
 
 Any reference names an edge of the box it points at:
@@ -86,7 +90,9 @@ Every number a node takes, where its type takes it: `x`, `y`, `w`, `h` (a connec
 `start`, `end` and `poster` are literals.
 
 `fill`, `stroke`, `background` and `font` are **names, not numbers**. They take a token name
-or a literal value; an expression there is reported as `expression-not-supported`.
+or a literal value; an expression there is reported as `expression-not-supported`. A vector's
+`d` also takes a token name (`d=arrow`) or a literal path, but it is a string: `d=$arrow` or an
+expression is refused when the line is read, as `invalid-value`.
 
 Marks inside a text run — `weight=700` on one span — are always literals: a run has no
 address for an expression to resolve against.
@@ -117,6 +123,20 @@ $label = "Section heading"
 
 A bare numeric token is a number; quote it to keep it a string. A token may not hold an
 expression — it is a value, not a formula.
+
+**Derived tokens.** A deck from PowerPoint keeps each tint of a theme colour as a token of
+its own, and a `derive` line after the tokens says what it was made from:
+
+```vd
+$accent1 = #4472C4
+$accent1-lighter-40 = #8FAADC
+derive accent1-lighter-40 accent1 lumMod=60000 lumOff=40000
+```
+
+The token is an ordinary colour: use it by name (`fill=accent1-lighter-40`), never its hex.
+The `derive` lines draw nothing; PowerPoint export reads them to write "Accent 1, Lighter
+40%" back. Leave them as they are, keep them when you write the whole document again, and
+do not write new ones: a tint you need is a token or a hex of your own.
 
 ## Paint: colours, gradients, layers
 

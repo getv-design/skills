@@ -57,7 +57,7 @@ frame poster w=1080 h=1350 background=paper
   brand marked default, unless the person names another or says to use none. A brand is put on
   a design by you, from `reference/brand.md`: read it, add its files (`vd_add_brand_files`),
   write the brand line, a token per role, the fonts and the logo, and carry out its rules.
-  A design in a brand has a `brand ember@3` line under its title; name its roles in paint
+  A design in a brand has a `brand ember` line under its title; name its roles in paint
   (`fill=primary`, `background=background`) and never write a colour out.
 - **Then `title "…"`** — a short human name for what you are making, two to five words
   ("Jazz night poster", not "Document"). It is what the tab shows, so write it before the
@@ -90,7 +90,7 @@ document and a screenshot. Before writing a number, ask what it is derived from.
 ```
 
 **2. Put every repeated value in a token first.** A colour used twice, a spacing used
-three times, a type scale — all tokens. `$gap` used eleven times is the compression, and it
+three times, a type scale, a path drawn twice — all tokens. `$gap` used eleven times is the compression, and it
 is also the edit surface: "make it roomier" becomes one line.
 
 **3. Only reference ids you have already written.** References resolve against the
@@ -217,6 +217,8 @@ another node references.
 `vd_text` gives the words page by page, and `vd_read` with `ids` prints just those
 subtrees; read a whole document only when the change needs all of it.
 
+If a write says it may have landed, resend with the opId it names (`reference/edits.md`).
+
 Two flags come from the person more often than from you: `hidden` (not drawn, export
 included) and `locked` (their pointer passes over it). Keep them as you find them. Hide with
 `set step.2 hidden` only when asked to hide — when asked to remove something, `delete` it,
@@ -248,7 +250,7 @@ keep a deck light. Never copy a page to animate between the copies. A web page t
 screen gets `motion <page> scroll`. A video can have one music track, `music <name>` under its
 header, and `bpm=` to time lines in beats — from the person or the file, never a guess.
 `reference/motion.md` has the rest; read `reference/video.md` before making a video (an ad, a
-promo, a social clip), and check one with `vd_frames`.
+promo, a social clip), and check one with `vd_frames` (desktop and the CLI) or a moment of it with `vd_image` and `time`.
 
 ## Icons
 
@@ -297,27 +299,29 @@ bytes are **never yours to write** — hashes come from the app. You only ever w
 A `src` naming nothing reports `missing-asset`. That is what a slot is, so do not "fix" it by
 deleting the image; do fix a `src` you simply misspelled.
 
-## Looking at your work, and exporting
+## Looking at your work
 
-**Over MCP (desktop and CLI), `vd_export` is how you see what you made.** `vd_read` is text, and a layout that
-reads fine can still look wrong: text overflowing, two shapes overlapping. After a build or
-a large edit, export the frame as `png` with `save: false` and look at the picture that comes
-back; fix what you see, then look again.
+Place everything by relationship, and leave text room to breathe. `vd_read` is text, and a
+layout that reads fine can still look wrong. Once a layout is built, `vd_image` with a page's id (or none, for the first page) shows the page as it renders, with the problems the export
+names: look once to catch overlaps, crowding and balance, since every picture costs a
+few hundred tokens in each request after it, and `vd_problems` names
+what it can for far less. With `time` in milliseconds, it shows the page at that moment of its
+motion. Given an image's id, it shows that one picture instead: to reposition one in its shape,
+look at it first. It outlines what shows now and says how far a move shifts it; the subject of
+a photo is in its pixels, not in the DSL.
 
-When the person asks for a file — "export it as a PDF", "give me a PNG of the cover" — call
-`vd_export` with `save: true`. Formats: `png`, `jpg`, `webp`, `svg`, `pdf`, `ai` (Illustrator:
-one artboard of the whole canvas, or `artboards: "frames"` for a file per frame), `html` and
-`pptx` (PowerPoint: a slide per frame, with shapes and text still editable). In the app the
-person chooses where it goes, and may cancel; if they do, do not try again unasked. Only
-save when asked — a look is `save: false`.
+No vDesign tool saves a file. When the person wants one — "export it as a PDF", "give me a PNG
+of the cover", a video of a page — tell them to use Export in vDesign, which makes PNG, JPEG,
+WebP, SVG, PDF, Illustrator, HTML and PowerPoint files, and a page as MP4 or GIF. Never say
+you exported something.
 
 **With no vDesign tools at all** — this skill loaded on its own, by an agent that can write
 files — the design is a file. Write the document to `<title>.vd`, holding exactly the lines
 the output contract describes, and give the person that file. It opens in the vDesign app,
 at getv.design/app, and in the VS Code extension, where they can see it, keep editing it and
-export it to any format above. You cannot look at it first, which is one more reason to
-place everything by relationship and leave text room to breathe. Do not draw it some other
-way to show them: a picture from anything but vDesign is not what the design looks like.
+export it. You cannot look at it first, which is one more reason to place everything by
+relationship and leave text room to breathe. Do not draw it some other way to show them: a
+picture from anything but vDesign is not what the design looks like.
 
 ## Reference
 

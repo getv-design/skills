@@ -2,7 +2,9 @@
 
 A video is one page played over time, exported as MP4 (social media, websites) or GIF (email,
 docs). Write the page finished, then a `motion` block (`reference/motion.md`). Check it with
-`vd_frames`, which shows the key moments and the computed timeline, before exporting.
+`vd_frames` (desktop and the CLI), which shows the key moments and the computed timeline. Look
+at a moment with `vd_image` and its `time`. The person exports
+the video from vDesign.
 
 ## Sizes
 
@@ -103,8 +105,7 @@ keeps the file light.
 
 ## Export
 
-`vd_export` with `format: "mp4"` (where the app can encode) or `"gif"`, and the page as `scope`.
-An MP4 carries the music (`audio: false` leaves it out); a GIF never has sound. A still with
-`time: 3200` is the poster frame. On a website:
-`<video src="promo.mp4" poster="poster.png" autoplay muted loop playsinline></video>` — a browser
-autoplays only a muted video, so the music plays when the viewer unmutes or taps play.
+The person exports it from vDesign's Export: MP4 where the app can encode, or GIF; an MP4
+carries the music, a GIF never has sound, and a still of a moment makes the poster frame. On a
+website: `<video src="promo.mp4" poster="poster.png" autoplay muted loop playsinline></video>` —
+a browser autoplays only a muted video, so the music plays when the viewer unmutes or taps play.

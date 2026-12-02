@@ -196,18 +196,17 @@ motion intro enter=fade
 Writes one brand statement whole, as a brand document writes it: a `role`, `logo` or `rule`
 line, or a `guide`, `review` or `brand` block with its lines under it. It stands in for the one
 with the same id, which keeps its place, or is added last when there is none. `replace
-review` replaces the whole list. `replace brand ember@4` moves the version and keeps what it
-does not restate: the `id`, the summary unless a new one is given, and the history — a
-`change` line under it is added, or replaces the one for its version. A role, logo or rule
-takes no lines under it. The brand reference has the statements.
+review` replaces the whole list. `replace brand ember` restates the brand line and keeps what
+it does not restate: the `id`, the summary unless a new one is given, and the sources. A brand
+has no versions, so the line carries none. A role, logo or rule takes no lines under it. The brand reference has the statements.
 
 ```vd-patch
 replace role primary light=flame dark=#F06A3F
 replace guide voice
   "Direct, warm, never cute."
   banned "seamless"
-replace brand ember@4
-  change 4 "Darker flame for contrast"
+replace brand ember
+  summary "Warm, plain-spoken kitchenware for people who cook every day."
 ```
 
 In a design that uses a brand, `replace theme dark` sets dark values a line at a time, and
@@ -346,6 +345,11 @@ set s3 layout=content
   is `about_us_7`. `vd_find` with type `layout` lists them, `text` narrowing by name: each
   line is the id for `layout=`, then the keys a slide words with `override` and fills with
   `slot`.
+- **A deck from PowerPoint keeps its theme as tokens** (`$ink`, `$paper`, `$accent1`
+  to `$accent6`, `$link`…), and each tint as a token derived from one
+  (`$accent1-lighter-40`, with a `derive` line: `reference/grammar.md`). Paint with the
+  token, `fill=accent1`, never its hex: PowerPoint export writes a token as the theme
+  colour, so the shape follows the template's palette. Leave the `derive` lines alone.
 - **To change every slide**, `set` the layout's own node (`set content.title size=52`) or
   the master's; set on a slide, it changes that slide only.
 - **A slide's parts are not inserted into, moved or deleted**, except into a slot. Hide one
@@ -362,6 +366,21 @@ insert rect b after a x=0 y=0 w=10 h=10
 
 **A bad statement fails alone.** The rest of the patch still lands, and the failure comes
 back naming the line. Fix that line; do not resend the whole patch.
+
+**A `vd_patch` that did not answer may still land.** Over MCP, vDesign answers in words
+that say which half timed out. "Nothing was written" means send it again as it was, with
+the `opId` the answer names if it names one. "It may still land" means the statements reached vDesign: resend the same statements with the
+`opId` the answer names, and they apply once. If they had landed, the answer says so and
+nothing is written again:
+
+```text
+vd_patch handle=… opId="3f9a1c2e" statements=<the same statements>
+→ Already applied (opId 3f9a1c2e); nothing was written again.
+```
+
+Never send an `opId` with new statements: they would be taken for the old ones and
+dropped. If the answer names no `opId`, it names a `vd_find` or `vd_read` that shows
+whether the write landed; look before you write again.
 
 **Deleting leaves dangling references.** Nothing rewrites expressions for you, so removing
 `logo` while `poster.title` reads `x=(@logo.right + $gap)` produces an `unknown-reference`

@@ -136,6 +136,7 @@ sized by `w` and `h` alone.
   grey by default.
 - Without `view`, the path draws at 1:1 inside its box. A divider is a `connector`.
 - A path that cannot be read draws up to its first error and reports `bad-path`.
+- A repeated path goes in a token: `$arrow = "M5 12h14"`, then `d=arrow` on each copy.
 
 To turn a `rect` or `ellipse` into a free-form shape, replace its line with a `vector` of
 the same id — same `x y w h`, `view="0 0 <w> <h>"`, and a `d` that traces it. The person
@@ -187,7 +188,9 @@ image avatar.photo x=20 y=30 w=180 h=140 src=face fit=cover mask=avatar.shape
 
 - **The two boxes are the crop.** The picture keeps its own `x y w h`; move it and the
   shape stays put, so the part of the photo inside the circle changes. To move the whole
-  thing, move both by the same amount.
+  thing, move both by the same amount. Look before you move it: `vd_image` with the
+  picture's id shows the whole photo with what shows through the shape outlined, and says how
+  many page units move it by one source pixel.
 - Where the shape sits in the layers does not matter.
 - A shape with holes masks with its holes when it says `rule=evenodd`, which is what
   `merge` writes for a ring or a cut-out.
@@ -392,6 +395,12 @@ frame s3 x=0 y=0 layout=columns
 
 - **Name parts by role** — `title`, `subtitle`, `body`, `left`, `right`, `picture`,
   `footer`, `number`, `date` — so PowerPoint gets real placeholders and pages carry over.
+- **A list in a text slot keeps the layout's look.** `override` replaces the sample's
+  paragraphs, so give each `para` the marks of the layout's line at its level, as written:
+  `marker`, `markerFont`, `markerFill`, `markerScale`, `level`, `indent`, `hang`, `before` and
+  `size`. Never change a marker or add `markerScale` to make it look right on the canvas: a
+  `markerFont` the canvas does not have is drawn in a stand-in, and PowerPoint, with the
+  brand's font, draws the real one.
 - **Nodes after the slot blocks** are the page's own, drawn above the layout.
 - **`set s3 layout=content`** moves a page: overrides and slots carry by id, a slot
   with no match goes to the first empty one, and anything left stays on the page.

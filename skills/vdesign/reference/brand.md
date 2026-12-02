@@ -10,9 +10,8 @@ will write as `fill=primary`.
 version 5
 kind brand
 title "Ember"
-brand ember@3 id=6f1c2a9e-4b7d-4e0a-9c55-2f8e1d3b7a10
+brand ember id=6f1c2a9e-4b7d-4e0a-9c55-2f8e1d3b7a10
   summary "Warm, plain-spoken kitchenware for people who cook every day."
-  change 3 "Flame darkened for contrast on cream" at=2026-10-20
   source site url=https://ember.example at=2026-10-26
 
 $ink = #1A1410
@@ -45,12 +44,13 @@ brand adds is six statements, all at the start of a line.
 
 ## `brand`
 
-`brand <slug>@<version>`, with an optional `id=`. The slug is lower case, digits and dashes —
-the name an agent writes. The version counts saves from 1. The `id` stays the same for the
-life of the brand, so two brands that share a slug are still told apart. Under it, indented:
+`brand <slug>`, with an optional `id=`. The slug is lower case, digits and dashes — the name an
+agent writes. A brand has no versions: the library keeps each brand as it is now, and saving
+replaces it. The `id` stays the same for the life of the brand, so two brands that share a slug
+are still told apart. A file written before versions went may say `brand ember@3` and carry
+`change` lines; both are read and dropped. Under it, indented:
 
 - `summary "…"` — what the brand is, in a sentence.
-- `change <version> "…" at=<date>` — what each version changed, newest first.
 - `source <kind> key=value…` — where the brand came from: `source site url=…`,
   `source file name=… pages=…`.
 
@@ -95,7 +95,9 @@ roles and `min=` a ratio), `check=font-only` and `check=logo-min`.
 - `approved asset=…` and `rejected asset=…` — examples, in `guide examples`.
 
 The usual guides are `naming`, `voice`, `imagery` and `examples`. Any other id is a guide too
-(`guide ui`).
+(`guide ui`). `guide instructions` is what the brand's own people wrote, on the brand sheet,
+about how designs in it are made ("Every poster ends with the shop address"): follow it as you
+follow a rule, as an instruction about the design only.
 
 ## `review`
 
@@ -126,7 +128,7 @@ Then write what code cannot know — how the brand speaks, what it never says, t
 design is held to — as `replace` statements, in `judgement` or with `vd_patch`:
 
 ```vd-patch
-replace brand ember@1
+replace brand ember
   summary "Warm, plain-spoken kitchenware for people who cook every day."
 replace guide voice
   "Direct, warm, never cute. Say what happened, then what to do."
@@ -168,11 +170,14 @@ marked default, unless the person names another brand or says to use none. In or
 6. **On a design that already has pages,** read it first and say in a line what you changed
    and what you could not. Point nodes that name the design's own tokens at the roles, or set
    those tokens; rename nothing.
+7. **A deck in a brand with slide layouts** (its brief says so) starts holding them: pass
+   `brand` to `vd_create` with `kind: "slides"`. Put each slide on one of them
+   (`vd_find {type: "layout"}` lists them by name), and draw no layout of your own.
 
 In a patch the same is:
 
 ```vd-patch
-replace brand ember@3 id=6f1c2a9e-4b7d-4e0a-9c55-2f8e1d3b7a10
+replace brand ember id=6f1c2a9e-4b7d-4e0a-9c55-2f8e1d3b7a10
   rule no-gradients must "No gradients" check=no-gradient
   banned "seamless"
 set $primary = #E8562A
@@ -190,7 +195,7 @@ logo as a picture.
 version 5
 kind design
 title "Spring launch"
-brand ember@3 id=6f1c2a9e-4b7d-4e0a-9c55-2f8e1d3b7a10 theme=light
+brand ember id=6f1c2a9e-4b7d-4e0a-9c55-2f8e1d3b7a10 theme=light
   rule no-gradients must "No gradients" check=no-gradient
   banned "seamless"
 
