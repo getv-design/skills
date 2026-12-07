@@ -1,0 +1,21 @@
+{
+  "name": "getv-design",
+  "owner": {
+    "name": "vDesign",
+    "email": "team@getv.design",
+    "url": "https://getv.design"
+  },
+  "metadata": {
+    "description": "vDesign's plugin: the skill that teaches an agent the .vd format, and the vDesign connector."
+  },
+  "plugins": [
+    {
+      "name": "vdesign",
+      "displayName": "vDesign",
+      "source": "./",
+      "description": "Create and edit vDesign documents: posters, diagrams, slides, web pages and any other visual design, kept editable and relational instead of flattened to fixed coordinates.",
+      "category": "design",
+      "homepage": "https://getv.design/docs"
+    }
+  ]
+}

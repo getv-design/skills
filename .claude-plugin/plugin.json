@@ -1,0 +1,26 @@
+{
+  "name": "vdesign",
+  "version": "1.0.2",
+  "displayName": "vDesign",
+  "description": "Create and edit vDesign documents: posters, diagrams, slides, web pages and any other visual design, kept editable and relational instead of flattened to fixed coordinates.",
+  "author": {
+    "name": "vDesign",
+    "email": "team@getv.design",
+    "url": "https://getv.design"
+  },
+  "homepage": "https://getv.design",
+  "documentationUrl": "https://getv.design/docs/",
+  "supportUrl": "https://getv.design",
+  "repository": "https://github.com/getv-design/skills",
+  "license": "CC-BY-4.0",
+  "privacyPolicyUrl": "https://getv.design/privacy",
+  "termsOfServiceUrl": "https://getv.design/terms",
+  "keywords": [
+    "design",
+    "layout",
+    "slides",
+    "poster",
+    "vdesign"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}
