@@ -1,10 +1,38 @@
-# vDesign skills
+# vDesign
 
-The skill that teaches an AI agent to write [vDesign](https://getv.design) documents:
-posters, diagrams, slide decks, illustrations, web pages and any other visual design, in the `.vd`
-format. A `.vd` keeps sizes, spacing and colours as named relationships rather than fixed
-coordinates, so a design an agent made stays easy to change afterwards, by you or by the
-agent.
+vDesign lets an AI assistant create and edit visual designs in your
+[vDesign](https://getv.design) account: posters, diagrams, slide decks, illustrations,
+social posts, web pages and short videos. Designs are written in the open `.vd` format,
+which keeps sizes, spacing and colours as named relationships rather than fixed
+coordinates, so a design the assistant made stays easy to change afterwards, by you in
+the vDesign app or by the assistant in chat.
+
+This plugin has two parts: the **vDesign connector**, the remote MCP server at
+`https://mcp.getv.design/mcp`, and the **vdesign skill**, which teaches the assistant the
+`.vd` format.
+
+## The connector
+
+With the connector, the assistant can list, read, create and edit the documents in the
+vDesign account you connect, apply your brand's colours, fonts and logo, add icons and
+images from a URL, check a design for layout problems, and show you a live preview in
+the chat. It reaches only the account you connect. Pictures on your device are never
+sent from chat: the design leaves a labelled slot for each one, which you fill in the
+vDesign app.
+
+### Problem reports
+
+The connector has one tool that sends anything to the vDesign team, `vd_report_issue`.
+It sends a short description of a fault in vDesign (what vDesign refused or drew wrong,
+the error that came back, and a small example that shows it) so that it can be fixed.
+The assistant uses it only when you ask it to report a problem, or after it tells you
+what it would send and you agree. A report never includes your conversation, what you
+asked for, or your designs. It is sent on your own vDesign account and becomes a private
+issue that only the vDesign team can read.
+
+Privacy policy: [getv.design/privacy](https://getv.design/privacy).
+
+## The skill
 
 The skill follows the open [Agent Skills](https://agentskills.io) format, so any agent that
 loads skills can use it. This repository is also a Claude Code plugin marketplace, and the
