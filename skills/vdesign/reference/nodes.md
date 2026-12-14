@@ -499,8 +499,17 @@ chart rev x=40 y=200 w=720 h=400 kind=column labels=Q1,Q2,Q3 format="$#,##0" gri
   risk under the axis) — `band` and `risk` need `events`. `xmin`, `xmax` as a scatter.
 - `font`, `size`, `fill`: its text; `legendSize` and `numberSize` when the key or the
   values differ; `numberFill` and `numberWeight` colour and weight those values;
-  `titleWeight` the axis titles'. `stroke`:
-  axis and grid lines. `opacity`.
+  `titleWeight` and `titleSize` the axis titles'; `labelSize` and `labelWeight` the
+  category labels'. `categoryTitleAt=0.4,0.9` and `valueTitleAt=` place a title's corner as
+  fractions of the box, a third `0` laying the upright one flat (leave these to an imported
+  deck).
+  `stroke`: axis and grid lines. `opacity`.
+- `numberAt`: where the values sit. On a bar `outside` (the default), `inside`, `base`,
+  `center` (a stack's default); beside a point `above` (the default), `below`, `left`,
+  `right`, `center`. `numberFormat="0.0%"`: the values' own code when it is not the
+  axis' `format`; on a `percent` chart a code with no `%` writes the value, not its share.
+- `flush`: a `line` or `area` runs from the plot's first edge to its last. `opaque`: areas
+  at full strength; `axisLine`: the value axis' own line is drawn; on an area `numberAt=center` is the middle of its band.
 - Exported to PowerPoint it stays a chart, its data editable there; drawn as rects it
   would be loose shapes.
 
@@ -519,8 +528,13 @@ other number runs along the categories, 0 to their count or `xmin` to `xmax`). A
 scatter series takes `marker` (`none` `circle` `square` `diamond` `triangle`),
 `markerSize` and `width` (a line's thickness; on scatter marks it joins them).
 `unlisted` leaves a series out of the key; `unnumbered` writes no values on that series
-when its parent chart writes them; `errors=` and `errorsMinus=` (one reach per value) draw
-error bars, with `errorsBare`, `errorFill` and `errorWidth`; `dashFrom=` draws a line
+when its parent chart writes them, and `numberOn=3` (indexes) writes only those; `texts=`
+(one per value, `texts=,,"+4 pts"`) writes words in place of a value, an empty entry the
+value; `numberAt`, `numberFill`, `numberWeight` and `numberFormat` are that series' own,
+over the chart's; `numberFills=` colours single labels (as `fills`), and `numberDx=`,
+`numberDy=` move them, as fractions of the chart's box (leave these to an imported deck); `errors=` and `errorsMinus=` (one reach per value) draw
+error bars, with `errorsBare`, `errorsDot` (a dot at the value: a lollipop), `errorFill`
+and `errorWidth`; `dashFrom=` draws a line
 dashed from that value on; `hatch=` (indexes) and `hatchFill` hatch those bars; `width=0` on a line series draws marks without a line.
 
 ## `table` — a grid of text, laid out by the runtime
