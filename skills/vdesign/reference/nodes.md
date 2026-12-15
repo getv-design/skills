@@ -463,19 +463,29 @@ chart rev x=40 y=200 w=720 h=400 kind=column labels=Q1,Q2,Q3 format="$#,##0" gri
 ```
 
 - `x`, `y`, `w`, `h`: the whole chart, key included. `kind`: `column` (default), `bar`,
-  `line`, `area`, `pie`, `doughnut`, `scatter`, `km`, `radar`; a pie draws its first series.
+  `line`, `area`, `pie`, `doughnut`, `scatter`, `km`, `radar`, `waterfall`, `funnel`,
+  `treemap`; a pie draws its first series, and so do the last three; a doughnut draws a ring
+  for each series, the first innermost.
 - `labels`: one per value, commas and no spaces; quote one with a space or comma:
   `labels="North America",Europe`.
 - Bare flags: `stacked`, `percent` (stacked to 100%), `grid`, `numbers` (each value
   written on), `smooth` and `markers` (lines), `filled` (a radar's polygons).
+- `lines=stacked` or `lines=percent`: the lines stack, each on the ones before it (or to
+  100%). On a `line` chart, its lines (`stacked` and `percent` do not stack a line chart);
+  over a column, bar or area chart, its `kind=line` series among themselves, apart from
+  the bars or areas.
 - `legend`: `none` `top` `bottom` `left` `right`, shown unasked for several series or a pie.
   `axis=none` hides the value axis.
 - `format`: a spreadsheet code, `0.0`, `"$#,##0"`, `0%`, `#,##0,"k"`. Values are plain
   numbers: `0.12` with `format=0%`, never `12%`.
 - `min`, `max`: the value axis' ends, else from the data with 0. `step`: between its
-  ticks, else a nice number (`xstep` for a scatter's horizontal axis). `gridDash="4 3"`
-  dashes the grid. `gap`: between categories, % of a bar (60). `hole`: a doughnut's, %
-  (55). `radius`: bar corners.
+  ticks, else a nice number (`xstep` for a scatter's horizontal axis). `reverse`: the value
+  axis runs the other way (down a column chart, leftward on a bar chart, down a scatter);
+  `xreverse`: the other one does (the categories last first, each cluster turned with them,
+  or a scatter's horizontal axis). `gridDash="4 3"`
+  dashes the grid. `gap`: between categories, % of a bar (60). `overlap`: how far a
+  category's side-by-side bars reach over each other, % of a bar, -100 to 100 (0, touching;
+  negative leaves a gap). `hole`: a doughnut's, % (55). `radius`: bar corners.
 - `categoryTitle="Age group"` and `valueTitle="Rate per 100,000"`: the axes' titles, by what
   each axis carries (a bar chart's categories run up the side, so its `categoryTitle` goes
   there). Drawn at the edge of the chart, the value title reading upward. Neither on a pie,
@@ -490,7 +500,8 @@ chart rev x=40 y=200 w=720 h=400 kind=column labels=Q1,Q2,Q3 format="$#,##0" gri
   for washes, `markers` for a dot at each value. Needs three or more labels.
 - `scatter`: a dot at each pair, on two number axes fitted to the data (no zero needed).
   Each series gives `xvalues=` beside `values=`, one per value; no `labels`. `xmin`,
-  `xmax`: the horizontal axis' ends.
+  `xmax`: the horizontal axis' ends. Bubbles: each series gives `sizes=` (one per value, a
+  bubble's area in proportion), and `bubbleScale=50` draws them all at half that (0–300).
 - `km`: a Kaplan–Meier survival curve, 0–100% over time from 0, a + at each censored
   subject. Raw data, as Prism takes it: each series gives `xvalues=` (each subject's time)
   and `events=` (1 event, 0 censored), and the curve is worked out. Or a finished curve:
@@ -499,8 +510,9 @@ chart rev x=40 y=200 w=720 h=400 kind=column labels=Q1,Q2,Q3 format="$#,##0" gri
   risk under the axis) — `band` and `risk` need `events`. `xmin`, `xmax` as a scatter.
 - `font`, `size`, `fill`: its text; `legendSize` and `numberSize` when the key or the
   values differ; `numberFill` and `numberWeight` colour and weight those values;
-  `titleWeight` and `titleSize` the axis titles'; `labelSize` and `labelWeight` the
-  category labels'. `categoryTitleAt=0.4,0.9` and `valueTitleAt=` place a title's corner as
+  `titleWeight` and `titleSize` the axis titles'; `labelSize`, `labelWeight` and
+  `labelFill` the category labels' (`labelFill=#FFFFFF` for names on a dark band, when
+  the rest of the chart's text stays `fill`). `categoryTitleAt=0.4,0.9` and `valueTitleAt=` place a title's corner as
   fractions of the box, a third `0` laying the upright one flat (leave these to an imported
   deck).
   `stroke`: axis and grid lines. `opacity`.
@@ -508,8 +520,26 @@ chart rev x=40 y=200 w=720 h=400 kind=column labels=Q1,Q2,Q3 format="$#,##0" gri
   `center` (a stack's default); beside a point `above` (the default), `below`, `left`,
   `right`, `center`. `numberFormat="0.0%"`: the values' own code when it is not the
   axis' `format`; on a `percent` chart a code with no `%` writes the value, not its share.
+- `waterfall`: each value is a change, and its bar floats from the running total before it
+  to the one after; the runtime adds them up. A series' `totals=0,5` (indexes) are bars
+  that run from zero, their value the total itself. `connectors=false` leaves off the thin
+  lines joining the bars. The series' `fill` colours every bar; `decreaseFill` and
+  `totalFill` the ones that go down and the totals.
+  `chart pl kind=waterfall labels=Start,Sales,Costs,End numbers` with
+  `series pl.s values=100,40,-25,115 totals=0,3 decreaseFill=red`.
+- `funnel`: one bar per label, widest first, centred on one line, as wide as its value; no
+  value axis (`axis`, `grid`, `min`, `max`, `step` are ignored). `gap` as a bar chart's.
+- `treemap`: each label a tile sized by its value; `groups=Fruit,Fruit,Veg` puts each in a
+  branch (an empty entry is a branch of its own), `groupLabels` (`overlapping`, `banner`,
+  `none`) names the branches, and `names=false` leaves the tiles' names off. Tiles are laid
+  out largest first; `numbers` writes each value under its name.
+- Version 20: a document with one of these three, or one of their properties, or with
+  `labelFill`, `numberAts`, `numberFormats`, `numberOf`, `lines`, a `kind=line` series in an
+  area chart, `baseline`, `overlap`, `reverse`, `xreverse`, `sizes`, `bubbleScale`,
+  `xerrors`, `xerrorsMinus` or a series' `stroke`, or a doughnut of more than one series.
 - `flush`: a `line` or `area` runs from the plot's first edge to its last. `opaque`: areas
-  at full strength; `axisLine`: the value axis' own line is drawn; on an area `numberAt=center` is the middle of its band.
+  at full strength; `axisLine`: the value axis' own line is drawn; `baseline=false`: the line
+  the bars stand on is not; on an area `numberAt=center` is the middle of its band.
 - Exported to PowerPoint it stays a chart, its data editable there; drawn as rects it
   would be loose shapes.
 
@@ -524,18 +554,30 @@ go beside them: `series os.a xvalues=6,6,9,10 events=1,1,0,1`. Change one with
 
 A combination: over a `column` or `bar` chart a series may say `kind=line` (a line through
 its values) or `kind=scatter` (marks at `xvalues`, `values`, on the bars' value axis; the
-other number runs along the categories, 0 to their count or `xmin` to `xmax`). A line or
+other number runs along the categories, 0 to their count or `xmin` to `xmax`). In an
+`area` chart a series may say `kind=line`: a line over the areas, on their axis. A line or
 scatter series takes `marker` (`none` `circle` `square` `diamond` `triangle`),
 `markerSize` and `width` (a line's thickness; on scatter marks it joins them).
 `unlisted` leaves a series out of the key; `unnumbered` writes no values on that series
 when its parent chart writes them, and `numberOn=3` (indexes) writes only those; `texts=`
 (one per value, `texts=,,"+4 pts"`) writes words in place of a value, an empty entry the
 value; `numberAt`, `numberFill`, `numberWeight` and `numberFormat` are that series' own,
-over the chart's; `numberFills=` colours single labels (as `fills`), and `numberDx=`,
+over the chart's; `numberAts=` and `numberFormats=` (one per value, an empty entry the
+series' own: `numberAts=,center`, `numberFormats=,0.0`) place and code single values;
+`numberOf=x` writes a scatter point's x in place of its value, `numberOf=share` a
+value's share of the series' whole (a pie's percentages), in the label's `%` code or `0%`,
+and `numberOf=size` a bubble's size; in a scatter `sizes=` draws each point as a bubble;
+`numberFills=` colours single labels (as `fills`), and `numberDx=`,
 `numberDy=` move them, as fractions of the chart's box (leave these to an imported deck); `errors=` and `errorsMinus=` (one reach per value) draw
 error bars, with `errorsBare`, `errorsDot` (a dot at the value: a lollipop), `errorFill`
-and `errorWidth`; `dashFrom=` draws a line
+and `errorWidth`; on scatter marks `xerrors=` and `xerrorsMinus=` draw them across, right
+and left of each x, in the same look; `dashFrom=` draws a line
 dashed from that value on; `hatch=` (indexes) and `hatchFill` hatch those bars; `width=0` on a line series draws marks without a line.
+`stroke` outlines a series' bars, slices or area edge, as thick as its `width` (1 unsaid,
+none at `width=0`), and on a filled radar is its shape's outline in place of its `fill`;
+leave it to an imported deck, whose white edges between slices or bars it keeps.
+In a `waterfall`, `totals=` (indexes) are the bars that run from zero, and `decreaseFill`
+and `totalFill` colour the bars that go down and the totals.
 
 ## `table` — a grid of text, laid out by the runtime
 
