@@ -3,7 +3,7 @@
 A brand is a document of its own kind: `kind brand`, written as `version 5`. It holds what a
 brand is — its palette, the roles those colours play, its type, its logo, the rules a design
 is held to, and how it speaks. Inside a brand, paint names the palette's tokens
-(`fill=lime`); a role is a name for what a colour is for, which a design that uses the brand
+(`fill=accent`); a role is a name for what a colour is for, which a design that uses the brand
 will write as `fill=primary`.
 
 ```vd
@@ -14,21 +14,21 @@ brand ember id=6f1c2a9e-4b7d-4e0a-9c55-2f8e1d3b7a10
   summary "Warm, plain-spoken kitchenware for people who cook every day."
   source site url=https://ember.example at=2026-10-26
 
-$ink = #1A1410
-$cream = #FBF5EC
-$flame = #E8562A
+$ink = #1a1a1a
+$paper = #ffffff
+$accent = #808080
 
-font display = Fraunces
-  fallback "Georgia, serif"
+font display = Inter
+  fallback "sans-serif"
 
-role background light=cream dark=ink
-role text light=ink dark=cream
-role primary light=flame
-role on-primary light=cream
+role background light=paper dark=ink
+role text light=ink dark=paper
+role primary light=accent
+role on-primary light=paper
 
 rule no-gradients must "No gradients" check=no-gradient
 rule reads must "Text reads at 4.5:1" check=contrast fg=text bg=background min=4.5
-rule mix should "About 70% background, 25% ink, 5% flame"
+rule mix should "About 70% background, 25% ink, 5% accent"
 
 guide voice
   "Direct, warm, never cute. Say what happened, then what to do."
@@ -57,7 +57,7 @@ are still told apart. A file written before versions went may say `brand ember@3
 ## `role`
 
 `role <name> light=<token or colour> dark=<token or colour>`. A role is what a colour is
-for. Name the token bare (`light=cream`); a colour is written as one (`light=#6B5E55`). A
+for. Name the token bare (`light=paper`); a colour is written as one (`light=#808080`). A
 role with no `dark=` uses its light value in both themes.
 
 Fill the standard roles, so that a design can be moved from one brand to another without
@@ -112,7 +112,7 @@ A brand statement is changed with `replace`, written as the document would write
 removed with `delete` and its kind. Both are in the edits reference.
 
 ```vd-patch
-replace role primary light=flame dark=#F06A3F
+replace role primary light=accent dark=#b3b3b3
 delete rule mix
 ```
 
@@ -152,7 +152,7 @@ marked default, unless the person names another brand or says to use none. In or
 1. **Read it.** `vd_read_brand` with `section=full` for its roles, type, logo, rules and voice;
    the `id` it prints is the one to write on the brand line.
 2. **Bring its files.** `vd_add_brand_files` puts the logo and the font files in the design under
-   names of its own (`ember-logo-mark`, `ember-fraunces-600`) and says how to write each. A
+   names of its own (`ember-logo-mark`, `ember-inter-600`) and says how to write each. A
    patch cannot carry a picture, which is why this is a tool.
 3. **Write the brand.** The brand line, one token per role with its light value, a `theme dark`
    block with only the values that differ, `replace font` for each of `display`, `body` and
@@ -180,12 +180,12 @@ In a patch the same is:
 replace brand ember id=6f1c2a9e-4b7d-4e0a-9c55-2f8e1d3b7a10
   rule no-gradients must "No gradients" check=no-gradient
   banned "seamless"
-set $primary = #E8562A
+set $primary = #808080
 replace theme dark
-  $primary = #F06A3F
-replace font display = Fraunces
-  fallback "Georgia, serif"
-  face asset=ember-fraunces-600 weight=600
+  $primary = #b3b3b3
+replace font display = Inter
+  fallback "sans-serif"
+  face asset=ember-inter-600 weight=600
 ```
 
 A `role` or `logo` line in a design is refused: a design holds a brand's roles as tokens and its
@@ -199,13 +199,13 @@ brand ember id=6f1c2a9e-4b7d-4e0a-9c55-2f8e1d3b7a10 theme=light
   rule no-gradients must "No gradients" check=no-gradient
   banned "seamless"
 
-$background = #FBF5EC
-$text = #1A1410
-$primary = #E8562A
+$background = #ffffff
+$text = #1a1a1a
+$primary = #808080
 
 theme dark
-  $background = #1A1410
-  $text = #FBF5EC
+  $background = #1a1a1a
+  $text = #ffffff
 
 frame page x=0 y=0 w=1280 h=720 background=background
   text hero.title x=64 y=96 w=720 h=80 size=56 font=display fill=text

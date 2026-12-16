@@ -6,9 +6,9 @@ A complete vDesign document. Save the block below as `slide.vd` to open it in vD
 version 4
 kind design
 title "Title slide"
-$ink = #101014
-$paper = #fafafa
-$accent = #d64545
+$ink = #1a1a1a
+$paper = #ffffff
+$accent = #808080
 $title = 56
 $sub = 22
 

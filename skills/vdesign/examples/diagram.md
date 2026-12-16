@@ -7,8 +7,8 @@ version 4
 kind design
 title "Order flow"
 $gap = 96
-$line = #64748b
-$step = #e0ecff
+$line = #808080
+$step = #f2f2f2
 
 frame flow w=960 h=400 background=#ffffff
   ellipse placed x=64 y=96 w=200 h=104 fill=step

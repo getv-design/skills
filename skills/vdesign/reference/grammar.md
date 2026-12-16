@@ -116,7 +116,7 @@ Quoting follows JSON: `\"` and `\n` work.
 
 ```vd
 $gap = 24
-$accent = #5b5bd6
+$accent = #808080
 $display = 34
 $label = "Section heading"
 ```
@@ -128,8 +128,8 @@ expression — it is a value, not a formula.
 its own, and a `derive` line after the tokens says what it was made from:
 
 ```vd
-$accent1 = #4472C4
-$accent1-lighter-40 = #8FAADC
+$accent1 = #808080
+$accent1-lighter-40 = #b3b3b3
 derive accent1-lighter-40 accent1 lumMod=60000 lumOff=40000
 ```
 
@@ -144,12 +144,12 @@ do not write new ones: a tint you need is a token or a hex of your own.
 token naming one, or a gradient in CSS spelling. Quote a gradient — it has spaces.
 
 ```vd
-$accent = #2563EB
-$glow = "linear-gradient(135deg, accent, #7C3AED 60%, transparent)"
+$accent = #808080
+$glow = "linear-gradient(135deg, accent, #1a1a1a 60%, transparent)"
 
 rect band x=0 y=0 w=(100%) h=480 fill=glow
 ellipse poster.orb x=600 y=40 w=240 h=240 fill="radial-gradient(circle at 30% 30%, #fff, accent)"
-text poster.title x=64 y=120 w=560 h=64 size=48 weight=700 fill="linear-gradient(90deg, #F43F5E, #F59E0B)"
+text poster.title x=64 y=120 w=560 h=64 size=48 weight=700 fill="linear-gradient(90deg, #1a1a1a, #808080)"
   "Ship faster"
 ```
 
@@ -180,7 +180,7 @@ font display = Inter
 ```
 
 `font=display` on a node or a run names the entry. A name with no entry passes straight
-through as a CSS font stack, so `font="Georgia, serif"` works with no registry at all.
+through as a CSS font stack, so `font="Arial, sans-serif"` works with no registry at all.
 
 `fallback` is what draws while a face loads, or if it never does.
 
@@ -188,7 +188,7 @@ Each `face` is one font file, with the `weight` (a number) and `style` (`normal`
 `italic`) it draws.
 
 A face can instead be an asset, its file in the document like a picture's:
-`face asset=fraunces-600 weight=600`, with `asset fraunces-600 = font/woff2 …` from
+`face asset=inter-600 weight=600`, with `asset inter-600 = font/woff2 …` from
 `vd_add_asset`. Only a font whose licence lets it travel can be added; the asset line's
 `license=` says which (`OFL`, `Apache-2.0`, `UFL`, `MIT`). Any other font is named by family,
 with a `fallback`, and no face.

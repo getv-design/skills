@@ -32,12 +32,11 @@ version 4
 kind design
 title "Jazz night poster"
 $m = 72
-$paper = #f2e8d5
-$accent = #d2462f
-$ink = #1d1a16
+$paper = #ffffff
+$accent = #808080
+$ink = #1a1a1a
 
-font display = Georgia
-  fallback "serif"
+font display = Arial
 
 frame poster w=1080 h=1350 background=paper
   ellipse sun x=(parent.cx - self.w / 2) y=150 w=560 h=560 fill=accent
@@ -47,6 +46,8 @@ frame poster w=1080 h=1350 background=paper
   group stars
     ellipse star.1 x=$m y=$m w=24 h=24 fill=ink
 ```
+
+Example colours and fonts are placeholders: use the brief's or brand's.
 
 - **The first lines are the header.** `version 4` and `kind design`. Write both, first.
   Choose the kind yourself and never ask: a deck, presentation, slides or pitch is
@@ -112,7 +113,7 @@ h                   = ceil(lines * size * 1.2)
 Round up. Too small is reported as a `text-overflow` problem; too large just leaves space.
 
 **6. `fill` takes a token name or a CSS colour, never an expression.** `fill=accent`,
-`fill=#5b5bd6`. Sizes and positions bind; colours do not.
+`fill=#808080`. Sizes and positions bind; colours do not.
 
 **7. A group has no geometry.** It holds children and nothing else — no `x`, `y`, `w`, `h`.
 Its children keep the coordinate space of whatever contains the group, and `parent`, `prev`
@@ -215,7 +216,9 @@ another node references.
 
 **Over MCP, read only what you will change.** `vd_find` finds ids by id, type or words,
 `vd_text` gives the words page by page, and `vd_read` with `ids` prints just those
-subtrees; read a whole document only when the change needs all of it.
+subtrees; read a whole document only when the change needs all of it. A long vector path
+reads as `d="«path 1240 chars»"`: `set` moves, resizes or recolours the vector without it, so
+leave `d` alone, and read with `paths: true` only to change the path itself.
 
 If a write says it may have landed, resend with the opId it names (`reference/edits.md`).
 

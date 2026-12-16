@@ -6,10 +6,10 @@ A complete vDesign document. Save the block below as `layouts.vd` to open it in 
 version 12
 kind slides
 title "Quarterly review"
-$ink = #101014
-$paper = #fafafa
-$muted = #6b6b76
-$primary = #2557d6
+$ink = #1a1a1a
+$paper = #ffffff
+$muted = #808080
+$primary = #808080
 $gap = 64
 
 frame master x=0 y=1000 w=1280 h=720 background=paper component
@@ -68,7 +68,7 @@ frame s4 x=4140 y=0 layout=content
   override title
     "Plans from October"
   slot body
-    table s4.plans x=0 y=0 w=(100%) h=(100%) cols=2,1,1 header band headerFill=primary headerText=#FFFFFF bandFill=#EEF2FB lines=rows stroke=#D5DAE3 size=24 padding="12 20" valign=middle
+    table s4.plans x=0 y=0 w=(100%) h=(100%) cols=2,1,1 header band headerFill=primary headerText=paper bandFill=#f2f2f2 lines=rows stroke=muted size=24 padding="12 20" valign=middle
       row s4.plans.head
         cell "Plan"
         cell "Seats"
@@ -88,7 +88,7 @@ frame s4 x=4140 y=0 layout=content
         cell "Unlimited"
         cell "Talk to us" align=right
       row s4.plans.note
-        cell "Prices exclude VAT. Teams replaces the Studio plan." colspan=3 italic size=18 fill=paper
+        cell "Prices exclude VAT. Teams replaces the Studio plan." colspan=3 italic size=18 fill=muted
 
 frame s5 x=5520 y=0 layout=cover
   override title

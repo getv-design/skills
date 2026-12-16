@@ -266,7 +266,7 @@ follow.
 
 A run may carry `font`, `size`, `weight`, `italic`, `underline`, `strike`, `fill`,
 `highlight`, `letterSpacing`, `link`, `field`. All literals: a run is not addressable, so nothing there can
-be an expression. `highlight=#FFFF00` paints one colour (a hex or a token, never a gradient)
+be an expression. `highlight=#f2f2f2` paints one colour (a hex or a token, never a gradient)
 behind the run's words, line by line, as a marker pen does; it moves nothing.
 
 `field=number` draws the page's number in place of the run's words, `field=count` how many
@@ -324,7 +324,7 @@ what it changes is said with `override` lines, each naming a part by its id **in
 component**:
 
 ```vd
-frame sidebar x=0 y=1000 w=240 h=900 background=#f4f4f5 component
+frame sidebar x=0 y=1000 w=240 h=900 background=#f2f2f2 component
   rect nav.indicator x=8 y=@item.home.y w=(100% - 16) h=40 fill=accent radius=8
   text item.home x=24 y=80 w=(100% - 48) h=40 valign=middle
     "Home"
@@ -474,16 +474,24 @@ chart rev x=40 y=200 w=720 h=400 kind=column labels=Q1,Q2,Q3 format="$#,##0" gri
   100%). On a `line` chart, its lines (`stacked` and `percent` do not stack a line chart);
   over a column, bar or area chart, its `kind=line` series among themselves, apart from
   the bars or areas.
-- `legend`: `none` `top` `bottom` `left` `right`, shown unasked for several series or a pie.
+- `legend`: `none` `top` `bottom` `left` `right` `topRight` (a column in the top right corner),
+  shown unasked for several series or a pie.
   `axis=none` hides the value axis.
 - `format`: a spreadsheet code, `0.0`, `"$#,##0"`, `0%`, `#,##0,"k"`. Values are plain
   numbers: `0.12` with `format=0%`, never `12%`.
 - `min`, `max`: the value axis' ends, else from the data with 0. `step`: between its
-  ticks, else a nice number (`xstep` for a scatter's horizontal axis). `reverse`: the value
+  ticks, else a nice number (`xstep` for a scatter's horizontal axis). `auto=x` (`y`, `xy`):
+  a scatter's axis whose unsaid step and ends PowerPoint picks on export, as in the deck it
+  came from, and `auto=y` on bars, lines and areas leaves `step` to PowerPoint; version 21. `reverse`: the value
   axis runs the other way (down a column chart, leftward on a bar chart, down a scatter);
   `xreverse`: the other one does (the categories last first, each cluster turned with them,
   or a scatter's horizontal axis). `gridDash="4 3"`
-  dashes the grid. `gap`: between categories, % of a bar (60). `overlap`: how far a
+  dashes the grid; `gridStroke=#D9D9D9` draws it in a colour of its own at full strength
+  (else `stroke`, faded); on a stacked bar chart `seriesLines=#A6A6A6` joins each series' ends
+  from bar to bar, dashed by `seriesLinesDash="1 1"` (leave both to an imported deck); on a scatter, `xgrid=false` leaves out the lines up from the
+  horizontal axis (`xgrid` alone draws only those), and `ticks=out` (`in`, `cross`) marks
+  each number on both axes; on a chart by category it marks each step in the value axis'
+  own line, so only with `axisLine`. Version 21. `gap`: between categories, % of a bar (60). `overlap`: how far a
   category's side-by-side bars reach over each other, % of a bar, -100 to 100 (0, touching;
   negative leaves a gap). `hole`: a doughnut's, % (55). `radius`: bar corners.
 - `categoryTitle="Age group"` and `valueTitle="Rate per 100,000"`: the axes' titles, by what
@@ -515,7 +523,8 @@ chart rev x=40 y=200 w=720 h=400 kind=column labels=Q1,Q2,Q3 format="$#,##0" gri
   the rest of the chart's text stays `fill`). `categoryTitleAt=0.4,0.9` and `valueTitleAt=` place a title's corner as
   fractions of the box, a third `0` laying the upright one flat (leave these to an imported
   deck).
-  `stroke`: axis and grid lines. `opacity`.
+  `stroke`: axis and grid lines. `strokeWidth`: the axis lines' and their marks' width (a
+  hairline unsaid); version 21. `opacity`.
 - `numberAt`: where the values sit. On a bar `outside` (the default), `inside`, `base`,
   `center` (a stack's default); beside a point `above` (the default), `below`, `left`,
   `right`, `center`. `numberFormat="0.0%"`: the values' own code when it is not the
@@ -540,6 +549,18 @@ chart rev x=40 y=200 w=720 h=400 kind=column labels=Q1,Q2,Q3 format="$#,##0" gri
 - `flush`: a `line` or `area` runs from the plot's first edge to its last. `opaque`: areas
   at full strength; `axisLine`: the value axis' own line is drawn; `baseline=false`: the line
   the bars stand on is not; on an area `numberAt=center` is the middle of its band.
+- `positions`: on a `line` or `area`, where each category sits along the axis, one number
+  per label, least to greatest, as a date axis places them; two at one place make a step,
+  and an empty entry sits where the one before it does. Leave it to an imported deck.
+  Version 21. `xformat`: with `positions`, the date code PowerPoint writes each one in
+  (`xformat=d-mmm`); the canvas draws `labels`. Version 21. `labelOffset`: how far an
+  imported deck set its category labels from their axis, PowerPoint's `c:lblOffset` (0 to
+  1000, 100 unsaid); only the export reads it; leave it to an imported deck. Version 21.
+- `labelTicks=out` (`in`, `cross`): a chart by category marks the line its categories stand
+  on between each two of them and at both ends (at each one on a `flush` line); none where
+  `baseline=false`. Version 21.
+- `xaxis=none`: a `scatter` leaves out its horizontal numbers alone; its axis line, ticks
+  and title stay, and `axis` still says the vertical ones. Version 21.
 - Exported to PowerPoint it stays a chart, its data editable there; drawn as rects it
   would be loose shapes.
 
@@ -547,7 +568,7 @@ chart rev x=40 y=200 w=720 h=400 kind=column labels=Q1,Q2,Q3 format="$#,##0" gri
 
 Only in a `chart`: `name` (the key's word), `values` (one per label; an empty entry,
 `12,,24`, is missing and drawn as nothing), `fill`, and `fills` (a colour per value: a
-pie's slices, or `fills=,,,lime` to pick out one bar). In a scatter, `xvalues` place the
+pie's slices, or `fills=,,,ink` to pick out one bar). In a scatter, `xvalues` place the
 points: `series fit xvalues=152,160,171 values=51,58,70`. In a `km`, `events` or `censored`
 go beside them: `series os.a xvalues=6,6,9,10 events=1,1,0,1`. Change one with
 `set rev.b values=15,22,40`.
@@ -558,6 +579,14 @@ other number runs along the categories, 0 to their count or `xmin` to `xmax`). I
 `area` chart a series may say `kind=line`: a line over the areas, on their axis. A line or
 scatter series takes `marker` (`none` `circle` `square` `diamond` `triangle`),
 `markerSize` and `width` (a line's thickness; on scatter marks it joins them).
+In a clustered `column` or `bar` chart a series may say `gap=210`: its bars are a second
+group, drawn over the others with that gap, centred on theirs (a budget's wide bar behind
+its narrow actual), on the same value axis; leave it to an imported deck. Version 21.
+An area or bar series may say `shade=` a gradient (`shade="linear-gradient(180deg, accent 0%, paper 100%)"`):
+its body fades, laid over the chart's box, while `fill` stays its colour in the key and
+the labels. Version 21.
+A line series may say `strokes=` a colour per value (`strokes=,,,ink`): the stretch of
+line into that value is drawn in it, an empty entry keeping `fill`. Version 21.
 `unlisted` leaves a series out of the key; `unnumbered` writes no values on that series
 when its parent chart writes them, and `numberOn=3` (indexes) writes only those; `texts=`
 (one per value, `texts=,,"+4 pts"`) writes words in place of a value, an empty entry the
@@ -569,10 +598,11 @@ value's share of the series' whole (a pie's percentages), in the label's `%` cod
 and `numberOf=size` a bubble's size; in a scatter `sizes=` draws each point as a bubble;
 `numberFills=` colours single labels (as `fills`), and `numberDx=`,
 `numberDy=` move them, as fractions of the chart's box (leave these to an imported deck); `errors=` and `errorsMinus=` (one reach per value) draw
-error bars, with `errorsBare`, `errorsDot` (a dot at the value: a lollipop), `errorFill`
+error bars, with `errorsBare`, `errorsDot` (a dot at the value: a lollipop; `errorsDotSize=3` makes it
+three line widths across, as PowerPoint's medium oval, five unsaid), `errorFill`
 and `errorWidth`; on scatter marks `xerrors=` and `xerrorsMinus=` draw them across, right
 and left of each x, in the same look; `dashFrom=` draws a line
-dashed from that value on; `hatch=` (indexes) and `hatchFill` hatch those bars; `width=0` on a line series draws marks without a line.
+dashed from that value on, in its own `dash="4 3"` where it has one; `hatch=` (indexes) and `hatchFill` hatch those bars; `width=0` on a line series draws marks without a line.
 `stroke` outlines a series' bars, slices or area edge, as thick as its `width` (1 unsaid,
 none at `width=0`), and on a filled radar is its shape's outline in place of its `fill`;
 leave it to an imported deck, whose white edges between slices or bars it keeps.
@@ -640,7 +670,7 @@ background and `text` its letters (a run's `fill` is still its letters). `paddin
 
 A cell's own edges go over the table's `lines`: `border` for all four, or `borderTop`,
 `borderRight`, `borderBottom`, `borderLeft`. Each is `none`, a width (`2`), a colour
-(`primary`), or both quoted with the width first (`"2 #1F2937"`); what is left out is the
+(`primary`), or both quoted with the width first (`"2 #1a1a1a"`); what is left out is the
 table's `stroke` or `strokeWidth`. On a `row` they are every one of its cells'. Where two
 cells share an edge a line beats `none`, and the heavier line beats the lighter.
 
@@ -663,14 +693,14 @@ Group what belongs together; it breaks no expression.
 `rect`, `image`, `video` and `frame` round their corners with `radius`. One number rounds all four:
 
 ```vd
-rect card x=0 y=0 w=320 h=200 fill=#F1F5F9 radius=16
+rect card x=0 y=0 w=320 h=200 fill=#f2f2f2 radius=16
 ```
 
 **Corners that differ take CSS's shorthand, in quotes**: top-left, then clockwise — top-right,
 bottom-right, bottom-left. A tab rounded only on top:
 
 ```vd
-rect tab x=0 y=0 w=320 h=48 fill=#2563EB radius="16 16 0 0"
+rect tab x=0 y=0 w=320 h=48 fill=#808080 radius="16 16 0 0"
 ```
 
 As in CSS, two values are top-left and bottom-right, then top-right and bottom-left
@@ -684,7 +714,7 @@ and each overrides `radius` for its corner.
 ```vd
 $r = 12
 
-rect chip x=0 y=0 w=120 h=40 fill=#2563EB radius=$r radiusBL=0
+rect chip x=0 y=0 w=120 h=40 fill=#808080 radius=$r radiusBL=0
 ```
 
 - A radius too big for its box is drawn as CSS draws it: all four shrink together until
@@ -751,7 +781,7 @@ matching boxes, as above.
   stroke.
 
 ```vd
-$lift = "0 1 2 0 #0F172A14, 0 8 24 -4 #0F172A29"
+$lift = "0 1 2 0 #1a1a1a14, 0 8 24 -4 #1a1a1a29"
 
 image hero.photo x=0 y=0 w=(100%) h=480 src=city fit=cover
 rect hero.tint x=0 y=0 w=(100%) h=480 fill=accent blend=multiply opacity=0.8

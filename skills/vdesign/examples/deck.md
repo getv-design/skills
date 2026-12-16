@@ -6,9 +6,9 @@ A complete vDesign document. Save the block below as `deck.vd` to open it in vDe
 version 12
 kind slides
 title "Launch plan"
-$ink = #101014
-$paper = #fafafa
-$accent = #d64545
+$ink = #1a1a1a
+$paper = #ffffff
+$accent = #808080
 $gap = 64
 
 frame master x=0 y=1000 w=1600 h=900 background=paper component
