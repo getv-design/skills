@@ -228,6 +228,17 @@ replace theme dark
   $primary = #b3b3b3
 ```
 
+`replace colour #7B5215 = accent2` names a token wherever a paint is that colour written
+out: every node's `fill`, `stroke`, `background` and the rest, every run, and inside a
+gradient. Six hex digits, matched whole; the token must exist. A deck built on an imported
+kit keeps the kit's colours as hex until this names them, and a recolour leaves them
+behind; `vd_check` says which colours are a token's value (`literal-colour`) and the line to
+write.
+
+```vd-patch
+replace colour #7B5215 = accent2
+```
+
 ## `merge`
 
 Replaces two or more shapes with one `vector`: what Union, Subtract, Intersect and Exclude

@@ -133,10 +133,13 @@ $accent1-lighter-40 = #b3b3b3
 derive accent1-lighter-40 accent1 lumMod=60000 lumOff=40000
 ```
 
-The token is an ordinary colour: use it by name (`fill=accent1-lighter-40`), never its hex.
-The `derive` lines draw nothing; PowerPoint export reads them to write "Accent 1, Lighter
-40%" back. Leave them as they are, keep them when you write the whole document again, and
-do not write new ones: a tint you need is a token or a hex of your own.
+Use the token by name (`fill=accent1-lighter-40`), never its hex. While its `derive` line
+is there, the token is drawn from its base as the base is now: `set $accent1 = …` recolours
+every tint made from it, and PowerPoint export writes "Accent 1, Lighter 40%" back. The
+colour written on the token line is only what an older reader draws. `set` the derived
+token itself and its `derive` line goes, so it keeps the colour you gave it. Keep the
+`derive` lines when you write the whole document again, and do not write new ones: a tint
+you need is a token or a hex of your own.
 
 ## Paint: colours, gradients, layers
 

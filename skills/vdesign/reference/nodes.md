@@ -590,7 +590,9 @@ line into that value is drawn in it, an empty entry keeping `fill`. Version 21.
 `unlisted` leaves a series out of the key; `unnumbered` writes no values on that series
 when its parent chart writes them, and `numberOn=3` (indexes) writes only those; `texts=`
 (one per value, `texts=,,"+4 pts"`) writes words in place of a value, an empty entry the
-value; `numberAt`, `numberFill`, `numberWeight` and `numberFormat` are that series' own,
+value (so to hide one value's label, leave its index out of `numberOn=`, never write it
+blank in `texts=`; and where two lines' labels would meet, label only the ends with
+`numberOn=` on one of them, since labels are not moved apart for you); `numberAt`, `numberFill`, `numberWeight` and `numberFormat` are that series' own,
 over the chart's; `numberAts=` and `numberFormats=` (one per value, an empty entry the
 series' own: `numberAts=,center`, `numberFormats=,0.0`) place and code single values;
 `numberOf=x` writes a scatter point's x in place of its value, `numberOf=share` a

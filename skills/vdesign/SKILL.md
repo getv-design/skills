@@ -222,6 +222,23 @@ leave `d` alone, and read with `paths: true` only to change the path itself.
 
 If a write says it may have landed, resend with the opId it names (`reference/edits.md`).
 
+### Editing a deck
+
+A deck is a long document, and a change to it is a few calls, not a few per slide:
+
+1. Find what you will change: `vd_find` by words or type, `vd_text` for the words.
+2. `vd_read` those ids, then change them in one patch, across as many slides as the change
+   reaches. A change that repeats on every slide (a gap, a colour, a footer's size) is a
+   token or a component, one line.
+3. Read the patch's answer. It names what the change broke — text that no longer fits, a
+   part off its page, faint words, template text left behind — so fix those in the next
+   patch rather than looking for them.
+4. Look once, at the end: `vd_image` with several page ids (`"s2,s3,s4"`) or `all` shows up to
+   six slides on one sheet.
+
+A brand colour written as a hex on many slides is one statement: `replace colour #4472C4 =
+primary` names the token wherever the hex was.
+
 Two flags come from the person more often than from you: `hidden` (not drawn, export
 included) and `locked` (their pointer passes over it). Keep them as you find them. Hide with
 `set step.2 hidden` only when asked to hide — when asked to remove something, `delete` it,
@@ -260,10 +277,12 @@ promo, a social clip), and check one with `vd_frames` (desktop and the CLI) or a
 Never write an icon's path from memory: it is slow, and it comes out roughly right at best.
 Icons come from the Lucide set, about 1,900 line icons, by name.
 
-- **Over MCP**, find one with `vd_search_icon` (`"settings"`, `"notification"`) and place it
-  with `vd_add_icon`, which writes the `vector` for you — the icon's path, Lucide's stroke,
+- **With `vd_search_icon`**, find one (`"settings"`, `"notification"`) and place it with
+  `vd_add_icon`, which writes the `vector` for you — the icon's path, Lucide's stroke,
   round caps. Its `x`, `y` and `size` take expressions, so place an icon by relationship like
-  anything else: `x="(@step.1.right - 32)"`.
+  anything else: `x="(@step.1.right - 32)"`. Place a row of them in one call. To show
+  another icon in a vector that exists, give its id with `replace`: the box, the colour and
+  the stroke stay, so a set of icons is swapped a word each.
 - **In the app**, find one with `search_icons` and get its line with `use_icon`, before you
   write any DSL; copy that `vector` line into your reply as it comes back.
 - **Where no icon tool is offered**, draw it as a `vector` (`reference/nodes.md`).
@@ -306,7 +325,7 @@ deleting the image; do fix a `src` you simply misspelled.
 
 Place everything by relationship, and leave text room to breathe. `vd_read` is text, and a
 layout that reads fine can still look wrong. Once a layout is built, `vd_image` with a page's id (or none, for the first page) shows the page as it renders, with the problems the export
-names: look once to catch overlaps, crowding and balance, since every picture costs a
+names; with several ids split by commas, or `all`, it shows up to six pages on one sheet, which is how to look at a run of slides: look once to catch overlaps, crowding and balance, since every picture costs a
 few hundred tokens in each request after it, and `vd_problems` names
 what it can for far less. With `time` in milliseconds, it shows the page at that moment of its
 motion. Given an image's id, it shows that one picture instead: to reposition one in its shape,
