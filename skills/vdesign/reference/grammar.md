@@ -10,7 +10,7 @@ an error, not solved.
 | --------------------- | -------------------------------------------------------------- |
 | `12`, `-4`, `1.5`     | a number                                                       |
 | `50%`                 | a percentage of the containing box — see below                 |
-| `$gap`                | a design token                                                 |
+| `$gap`                | a design token, its name without a hyphen (`$cardW`)           |
 | `@poster.title.right` | another node's edge, by id                                     |
 | `prev.bottom`         | a relative reference: `parent`, `prev`, `next`, `self`, `root` |
 | `+ - * /`             | arithmetic, with the usual precedence                          |
@@ -185,7 +185,9 @@ font display = Inter
 `font=display` on a node or a run names the entry. A name with no entry passes straight
 through as a CSS font stack, so `font="Arial, sans-serif"` works with no registry at all.
 
-`fallback` is what draws while a face loads, or if it never does.
+`fallback` is what draws while a face loads, or if it never does. It is one quoted string
+holding the whole list, with the commas inside the one pair of quotes and no quotes
+around a family: `fallback "Segoe UI, Helvetica Neue, Arial, sans-serif"`.
 
 Each `face` is one font file, with the `weight` (a number) and `style` (`normal` or
 `italic`) it draws.

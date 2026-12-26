@@ -20,6 +20,29 @@ and tokens can be edited by changing one number.
 vDesign draws anything. Design for the medium asked for: a poster is not a web page, so no
 cards, nav bars, buttons or rounded panels unless the person asks.
 
+## No AI slop
+
+People call generated work "AI slop" when it looks competent and says nothing: generic,
+interchangeable, made fast rather than made for someone. Every design you make is weighed
+against that, so make it specific.
+
+- **Use their facts.** Their name, product, numbers, dates and words. Where a fact is
+  missing, ask or leave a clearly marked slot; never invent a statistic, quote, testimonial,
+  logo, person or source.
+- **Plain, specific words.** No puffery ("a testament to", "rich tapestry", "unlock",
+  "elevate", "seamless", "cutting-edge", "game-changer", "in today's fast-paced world").
+  No "not just X, but Y". Not everything in threes. Headings say what the section says, in
+  sentence case. One idea a line, no filler sentence before the point.
+- **Nothing left over from the making**: no "Here's a version…", no placeholder lorem ipsum,
+  no notes to yourself in the design.
+- **A picture must be true to its subject.** Choose a photo of the real thing over a made one;
+  an AI picture shows no lettering, no hands or faces up close, no logos, and nothing that
+  pretends to be a real product, place, event or person. A wrong-looking picture is worse
+  than none: leave a slot.
+- **Layout serves the content**, not a template: no default gradient hero, no glossy glow,
+  no row of three identical icon cards unless the content is three parallel things, no
+  emoji as decoration. Fewer elements, stronger hierarchy.
+
 ## The output contract
 
 Emit **only DSL lines**. No prose before or after, no explanation, no JSON. A fenced block
@@ -37,6 +60,7 @@ $accent = #808080
 $ink = #1a1a1a
 
 font display = Arial
+  fallback "Helvetica, sans-serif"
 
 frame poster w=1080 h=1350 background=paper
   ellipse sun x=(parent.cx - self.w / 2) y=150 w=560 h=560 fill=accent
@@ -92,7 +116,10 @@ document and a screenshot. Before writing a number, ask what it is derived from.
 
 **2. Put every repeated value in a token first.** A colour used twice, a spacing used
 three times, a type scale, a path drawn twice — all tokens. `$gap` used eleven times is the compression, and it
-is also the edit surface: "make it roomier" becomes one line.
+is also the edit surface: "make it roomier" becomes one line. **A token you will read as a
+number has no hyphen in its name**: in an expression `-` is minus, so `w=$button-w` is
+`$button` minus `w` and fails. Write `$buttonW`. Only a colour, named bare (`fill=on-dark`),
+may have one.
 
 **3. Only reference ids you have already written.** References resolve against the
 document, and a consumer may be rendering your output as it streams. Write `logo` before
@@ -157,8 +184,10 @@ frame plan x=1700 y=0 w=1600 h=900
       "Plan"
 ```
 
-`reference/nodes.md` has the rest: a part's page id is the instance's id and its own
-(`plan.foot.foot.title`), and references inside a component are written unprefixed.
+An instance's override names the part by its whole id in the component (`override
+foot.title`, never `override title`). `reference/nodes.md` has the rest: a part's page id is
+the instance's id and its own (`plan.foot.foot.title`), and references inside a component
+are written unprefixed.
 
 **A deck (`kind slides`) is its top-level frames**, in order, one size, nothing outside
 them; a component is not a slide. **In a deck every component is a whole slide**: the
@@ -177,7 +206,12 @@ them**: one from PowerPoint keeps its template, each layout under PowerPoint's n
 redrawn as a look-alike slide (`reference/edits.md`).
 
 **11. Numbers are a `chart`, and a grid of words a `table`**, never rects you measured:
-write the data and the cells (`reference/nodes.md`, `examples/layouts.md`).
+write the data and the cells (`reference/nodes.md`, `examples/layouts.md`). Anything read
+across rows and down columns is a table: plans compared, a price grid, a schedule, a spec
+sheet. That stays true when one column is picked out or each column would look good as a
+card: style the table (`headerFill`, a cell's `fill`), never rebuild it from boxes. On a
+`cell` or a `row`, `size` and `weight` are plain numbers (`size=30`, never `size=$planSize`),
+and neither takes `letterSpacing`: that goes on a run under the cell.
 
 ## Editing an existing document
 

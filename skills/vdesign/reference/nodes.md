@@ -236,6 +236,7 @@ video hero.reel x=0 y=0 w=(100%) h=540 src=reel fit=cover start=2000 end=8000 po
 | `letterSpacing`    | number or expression              | 0                                          |
 | `align`            | `left` `center` `right` `justify` | `left`                                     |
 | `valign`           | `top` `middle` `bottom`           | `top`                                      |
+| `padding`          | 1 to 4 numbers, CSS order         | 0 — room between the box and its words     |
 | `italic`           | bare flag                         | off                                        |
 | `fill`             | token or colour                   | `#0F172A`                                  |
 | `opacity`          | number or expression              | 1                                          |
@@ -249,6 +250,10 @@ characters per line ≈ w / (size * 0.5)
 lines               = ceil(length / characters per line)
 h                   = ceil(lines * size * lineHeight)
 ```
+
+With `padding`, use `w` less the left and right padding above, and add the top and bottom
+to `h`. A card's text can be one box the card's size with `padding`, rather than a box
+inset by hand.
 
 ### Content
 
@@ -321,7 +326,10 @@ goes on the master, on a layout, or on the slide it is drawn on.
 
 An **instance** places it. Its contents are the component's and are never written under it;
 what it changes is said with `override` lines, each naming a part by its id **in the
-component**:
+component**, whole as it is written there (`override nav.indicator`; for a part
+`master.footer`, `override master.footer`). Only a page on a layout names a part without
+its first segment (`override title`, below), and that short form reaches nothing under an
+instance:
 
 ```vd
 frame sidebar x=0 y=1000 w=240 h=900 background=#f2f2f2 component
@@ -764,6 +772,14 @@ text sticker.label x=520 y=72 w=160 h=24 align=center fill=#fff rotation=-8
 
 Give things that should turn together the same box centre, or the same rotation and
 matching boxes, as above.
+
+`flipH` and `flipV`, written bare, mirror a `rect`, `ellipse`, `vector`, `image` or `video`
+inside its own box, left to right and top to bottom, before any rotation. The box does not
+move. Use them for a mirrored picture or arrow rather than redrawing it.
+
+```vd
+image hero x=0 y=0 w=640 h=400 src=team flipH
+```
 
 ## Effects
 
