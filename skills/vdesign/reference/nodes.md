@@ -567,8 +567,10 @@ chart rev x=40 y=200 w=720 h=400 kind=column labels=Q1,Q2,Q3 format="$#,##0" gri
 - `labelTicks=out` (`in`, `cross`): a chart by category marks the line its categories stand
   on between each two of them and at both ends (at each one on a `flush` line); none where
   `baseline=false`. Version 21.
-- `xaxis=none`: a `scatter` leaves out its horizontal numbers alone; its axis line, ticks
-  and title stay, and `axis` still says the vertical ones. Version 21.
+- `xaxis=none`: a chart by category keeps its `labels` in its data and does not draw them,
+  as a deck that hides that axis does (`labels` unsaid has no names at all); a `scatter`
+  leaves out its horizontal numbers alone. The axis' line, ticks and title stay, and `axis`
+  still says the value axis (a scatter's vertical one). Version 21.
 - Exported to PowerPoint it stays a chart, its data editable there; drawn as rects it
   would be loose shapes.
 
